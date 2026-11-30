@@ -55,4 +55,14 @@
   	<url-pattern>/ProductDao</url-pattern>
   </servlet-mapping>
   
+  <servlet>
+  	<servlet-name>CatalogApiServlet</servlet-name>
+  	<display-name>CatalogApiServlet</display-name>
+  	<servlet-class>com.learn.mycart.servlets.CatalogApiServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+  	<servlet-name>CatalogApiServlet</servlet-name>
+  	<url-pattern>/api/*</url-pattern>
+  </servlet-mapping>
+  
 </web-app>
