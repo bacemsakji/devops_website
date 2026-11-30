@@ -67,15 +67,23 @@ to the `dependency-check-maven` plugin configuration in `pom.xml`.
 
 ## 3. DAST — OWASP ZAP
 
-**Status:** Planned for Docker Compose environment.  
-**Target:** `http://localhost:8080/`  
-**Setup Instructions (manual execution):**
+**Status:** Executed against live Docker Compose stack (`http://host.docker.internal:8080`).  
+**Image:** `ghcr.io/zaproxy/zaproxy:stable` (`zap-baseline.py`)  
+**Summary:** `Total of 14 URLs` — **PASS: 56**, **WARN-NEW: 12**, **FAIL-NEW: 0**  
+**Reports Saved:** `docs/zap-report.html`, `docs/zap-report.json`, `docs/zap-report.md`
+
+**Key Findings (Warnings):**
+- **Missing Security Headers:** `Missing Anti-clickjacking Header` (X-Frame-Options), `X-Content-Type-Options Header Missing`, `Content Security Policy (CSP) Header Not Set`, `Permissions Policy Header Not Set`, `Cross-Origin-Embedder-Policy Header Missing or Invalid`
+- **Session / Form Hardening:** `Absence of Anti-CSRF Tokens` on `/login.jsp` and `/register.jsp`, `Cookie without SameSite Attribute`
+- **Informational / Low:** `In Page Banner Information Leak` on 404 pages (`/robots.txt`, `/sitemap.xml`), `Non-Storable Content`, `Modern Web Application`, `Authentication Request Identified`, `Session Management Response Identified` (benign informational detections)
+
+**Command Used:**
 ```bash
-docker run -t owasp/zap2docker-stable zap-baseline.py \
-  -t http://host.docker.internal:8080 \
-  -r zap-report.html
+docker run --rm --add-host=host.docker.internal:host-gateway \
+  -v "${PWD}/docs:/zap/wrk/:rw" \
+  ghcr.io/zaproxy/zaproxy:stable \
+  zap-baseline.py -t http://host.docker.internal:8080 -r zap-report.html -J zap-report.json -w zap-report.md
 ```
-> ZAP DAST is documented in the CI/CD Jenkinsfile as a post-deployment stage. Run after `docker compose up` with the app healthy.
 
 ---
 

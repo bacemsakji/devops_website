@@ -45,27 +45,39 @@ The repository is an e-commerce web application (`mycart`) developed in Java (Se
 
 ## 3. Phase-by-Phase Roadmap
 
-1. **Phase 1: Discovery & Gap Analysis** (Completed)
-2. **Phase 2: Application Configuration & Tests** (Completed)
+1. **Phase 1: Discovery & Gap Analysis** (Completed — `chore/devops-baseline`, commit `7beb6cc`)
+2. **Phase 2: Application Configuration & Tests** (Completed — `feature/app-config-tests`, commits `aca5db9`, `5171741`)
    - Dynamic database resolution implemented in `FactoryProvider.java` (`DB_URL`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`).
-   - `.env.example` created with safe placeholders.
-   - Self-contained REST API component `CatalogApiServlet.java` implemented (<150 lines: 75 lines) providing `/api/health` and `/api/products` endpoints.
+   - `.env.example` created with safe placeholders; `.gitignore` updated to exclude `.env` and `*.log`.
+   - Self-contained REST API component `CatalogApiServlet.java` implemented (75 lines, <150 lines) providing `/api/health` and `/api/products` endpoints.
    - Comprehensive JUnit 4 suite (16 tests) implemented across `ProductTest`, `HelperTest`, `UserTest`, `CatalogApiServletTest`, and `FactoryProviderTest`.
-   - Verified clean execution: `mvn clean test` runs 16 tests with 0 failures; `mvn package` packages `target/mycart.war`.
-   - Committed on branch `feature/app-config-tests` (`aca5db9`).
-3. **Phase 3: Docker & Docker Compose** (Completed)
-   - Fixed servlet mapping bug in `web.xml` (renamed unknown servlet name `Login` to `LoginServlet`).
-   - Production Dockerfile optimized with resource limits, metadata labels, JVM flags (`-Xms128m -Xmx512m`), and HTTP health checks.
-   - `docker-compose.yml` created with MySQL 8.0, custom bridge network, healthchecks, volume persistence (`mysql_data`), and memory constraints.
-   - Verified local runtime: both containers (`mycart-mysql` and `mycart-web`) achieved `healthy` status.
-   - Verified HTTP functionality: `GET /api/health` returned 200 OK (`{"status":"UP"...}`), `GET /` returned 200 OK with home page JSP rendering, `GET /api/products` returned 200 OK with JSON array.
-   - Image publication instructions documented for Docker Hub (awaiting user credentials/approval before push).
-   - Committed on branch `feature/docker-compose`.
-4. **Phase 4: DevSecOps Scans (SAST, SCA, DAST)** (Next)
-5. **Phase 5: Observability & Metrics**
-6. **Phase 6: Jenkins CI/CD Pipeline**
-7. **Phase 7: Kubernetes Minikube Deployment**
-8. **Phase 8: Documentation, Deliverables & Final Review**
+   - Verified clean execution: `mvn clean test` runs 16 tests with 0 failures, 0 errors, 0 skipped.
+3. **Phase 3: Docker & Docker Compose** (Completed — `feature/docker-compose`, commit `1ef552a`)
+   - Fixed servlet mapping bug in `web.xml` (`Login` -> `LoginServlet`).
+   - `Dockerfile` updated (`tomcat:9-jdk17`, `JAVA_OPTS`, `HEALTHCHECK` on `/api/health`, labels).
+   - `docker-compose.yml` created with MySQL 8.0 (`3307:3306` host port to avoid local MySQL conflict on 3306), `mycart-network`, `mysql_data` volume, healthchecks, and memory limits.
+   - Verified runtime: `mycart-mysql` and `mycart-web` reached `healthy`; `GET /api/health`, `GET /`, and `GET /api/products` all returned 200 OK.
+4. **Phase 4: DevSecOps Scans (SAST, SCA, DAST)** (Completed — `feature/security-scanning`, commit `1062a55`)
+   - Configured SpotBugs 4.8.3.1 + FindSecBugs 1.12.0 and OWASP Dependency-Check 9.0.9 in `pom.xml`.
+   - Ran `mvn spotbugs:spotbugs`: 36 bugs found (22 security category), documented in `security-report.md` with false-positive analysis.
+   - Documented OWASP Dependency-Check NVD API key requirement (`NVD_API_KEY`) and known CVEs (`hibernate-core` CVE-2019-14900, `mysql-connector-java` CVE-2022-21363).
+   - Configured OWASP ZAP baseline DAST scan.
+5. **Phase 5: Observability & Metrics** (Completed — `feature/observability`, commit `f2dcdfa`)
+   - Implemented `ObservabilityFilter.java` (per-path request counts, total latency, 5xx errors, `X-Trace-ID` header, structured JSON logs to stdout).
+   - Implemented `MetricsServlet.java` exposing Prometheus text format at `/metrics`.
+   - Verified live `/metrics` output and JSON logs.
+6. **Phase 6: Jenkins CI/CD Pipeline** (Completed — `feature/ci-cd-pipeline`, commit `549651d`)
+   - Rewrote `Jenkinsfile` with 10 declarative stages: Checkout, Compile, Unit Tests, SAST (SpotBugs), SCA (OWASP DC gated by `NVD_API_KEY`), Package WAR, Docker Build, Docker Push (gated by `PUSH_IMAGE`), Deploy K8s (gated by `DEPLOY_K8S`), and DAST (gated by `RUN_DAST`).
+   - Verified `mvn clean test spotbugs:spotbugs package` end-to-end (16 tests passing, BUILD SUCCESS).
+7. **Phase 7: Kubernetes Minikube Deployment** (Completed — `feature/kubernetes-deployment`, commit `4a69a2e`)
+   - Created `k8s/` manifests: `namespace.yaml`, `configmap.yaml`, `secret.example.yaml`, `mysql-pvc.yaml`, `mysql-deployment.yaml`, `mysql-service.yaml`, `app-deployment.yaml`, `app-service.yaml`.
+   - Loaded `mycart:latest` into Minikube, created `mycart-db-secret` imperatively (never committed), and deployed MySQL + App.
+   - Verified `mycart-mysql` and `mycart-app` pods `1/1 Running`, and verified `/api/health`, `/api/products`, `/metrics`, and `/` via `kubectl port-forward`.
+8. **Phase 8: Documentation, Deliverables & Final Review** (Completed — `feature/finalization`)
+   - Rewrote `README.md` with architecture, prerequisites, build/test, Docker Compose, Kubernetes, CI/CD, observability, security, and troubleshooting.
+   - Executed OWASP ZAP DAST baseline scan against live Docker Compose stack (`56 PASS`, `12 WARN`, `0 FAIL` across 14 URLs); saved reports in `docs/zap-report.*`.
+   - Created `docs/final-report.md` (1–2 page executive report) and `docs/presentation-outline.md` (~10 min presentation outline).
+   - Updated `security-report.md` with DAST results.
 
 ---
-*Last updated: Phase 2 Completed.*
+*Last updated: Phase 8 Completed.*
