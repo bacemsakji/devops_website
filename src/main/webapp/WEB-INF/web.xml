@@ -4,6 +4,34 @@
 
 <web-app>
   <display-name>Archetype Created Web Application</display-name>
+
+  <!-- ============================================================ -->
+  <!-- Observability Filter: wraps all requests for metrics/tracing  -->
+  <!-- ============================================================ -->
+  <filter>
+    <filter-name>ObservabilityFilter</filter-name>
+    <filter-class>com.learn.mycart.filter.ObservabilityFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>ObservabilityFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+
+  <!-- ============================================================ -->
+  <!-- Metrics Servlet: Prometheus text format at /metrics           -->
+  <!-- ============================================================ -->
+  <servlet>
+    <servlet-name>MetricsServlet</servlet-name>
+    <servlet-class>com.learn.mycart.servlets.MetricsServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>MetricsServlet</servlet-name>
+    <url-pattern>/metrics</url-pattern>
+  </servlet-mapping>
+
+  <!-- ============================================================ -->
+  <!-- Application Servlets                                          -->
+  <!-- ============================================================ -->
   <servlet>
   	<servlet-name>RegisterServlet</servlet-name>
   	<display-name>RegisterServlet</display-name>
