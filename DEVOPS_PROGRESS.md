@@ -53,8 +53,15 @@ The repository is an e-commerce web application (`mycart`) developed in Java (Se
    - Comprehensive JUnit 4 suite (16 tests) implemented across `ProductTest`, `HelperTest`, `UserTest`, `CatalogApiServletTest`, and `FactoryProviderTest`.
    - Verified clean execution: `mvn clean test` runs 16 tests with 0 failures; `mvn package` packages `target/mycart.war`.
    - Committed on branch `feature/app-config-tests` (`aca5db9`).
-3. **Phase 3: Docker & Docker Compose** (Next)
-4. **Phase 4: DevSecOps Scans (SAST, SCA, DAST)**
+3. **Phase 3: Docker & Docker Compose** (Completed)
+   - Fixed servlet mapping bug in `web.xml` (renamed unknown servlet name `Login` to `LoginServlet`).
+   - Production Dockerfile optimized with resource limits, metadata labels, JVM flags (`-Xms128m -Xmx512m`), and HTTP health checks.
+   - `docker-compose.yml` created with MySQL 8.0, custom bridge network, healthchecks, volume persistence (`mysql_data`), and memory constraints.
+   - Verified local runtime: both containers (`mycart-mysql` and `mycart-web`) achieved `healthy` status.
+   - Verified HTTP functionality: `GET /api/health` returned 200 OK (`{"status":"UP"...}`), `GET /` returned 200 OK with home page JSP rendering, `GET /api/products` returned 200 OK with JSON array.
+   - Image publication instructions documented for Docker Hub (awaiting user credentials/approval before push).
+   - Committed on branch `feature/docker-compose`.
+4. **Phase 4: DevSecOps Scans (SAST, SCA, DAST)** (Next)
 5. **Phase 5: Observability & Metrics**
 6. **Phase 6: Jenkins CI/CD Pipeline**
 7. **Phase 7: Kubernetes Minikube Deployment**
