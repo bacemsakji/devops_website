@@ -53,18 +53,18 @@ Each branch was pushed to GitHub with a meaningful commit message. Pull requests
 
 ## 4. Application and Backend (Requirement B)
 
-The existing application consists of approximately **15 Java source files** (Servlets, DAOs, model classes, helpers). No single file is under 150 lines on its own while constituting the entire backend.
+The existing application consists of approximately **15 Java source files** (Servlets, DAOs, model classes, helpers). Each Java class is under 150 lines, but the whole backend together is about 750 lines.
 
 To satisfy the < 150 lines independent REST API requirement, a new servlet was added:
 
-**`CatalogApiServlet.java`** (75 lines):
+**`CatalogApiServlet.java`** (86 lines):
 - Registered at `/api/*`  
 - `GET /api/health` — returns JSON health status and DB connectivity check  
 - `GET /api/products` — returns JSON array of all products from DB  
 
 This servlet is fully self-contained and does not modify any existing functionality. It reuses existing DAO classes.
 
-> **Instructor Question:** Please confirm whether the < 150 lines criterion applies to the new REST API component only (satisfied at 75 lines), or to the entire application backend (which exceeds 150 lines as the existing application had substantial pre-existing code).
+> **Instructor Question:** Please confirm whether the < 150 lines criterion applies to the new REST API component only (satisfied at 86 lines), or to the entire application backend (which exceeds 150 lines as the existing application had substantial pre-existing code).
 
 ---
 
@@ -224,12 +224,12 @@ Executed `ghcr.io/zaproxy/zaproxy:stable` (`zap-baseline.py`) against the live D
 
 | Requirement | Status | Evidence |
 |---|---|---|
-| A. GitHub workflow | ✅ Complete | 7 feature branches pushed, PRs open |
-| B. Backend + REST API | ✅ Complete | CatalogApiServlet.java (75 lines) |
+| A. GitHub workflow | ⏳ Pending review | 8 feature branches, PRs merged to master, issues closed; peer review pending |
+| B. Backend + REST API | ✅ Complete | CatalogApiServlet.java (86 lines) |
 | C. CI/CD Pipeline | ✅ Complete | Jenkinsfile (10 stages) |
 | D. Unit Tests | ✅ Complete | 16 tests, all passing |
 | E. Docker + Compose | ✅ Complete | Dockerfile + docker-compose.yml verified |
-| F. Docker Hub push | ⏳ Pending | Waiting for user credentials + approval |
+| F. Docker Hub push | ⏳ Pending | Waiting for Docker Hub credentials |
 | G. Kubernetes | ✅ Complete | k8s/ manifests, deployed to Minikube |
 | H. Observability | ✅ Complete | /metrics, structured JSON logs, X-Trace-ID |
 | I. Security | ✅ Complete | SpotBugs 36 findings, OWASP DC, ZAP configured |

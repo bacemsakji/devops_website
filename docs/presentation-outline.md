@@ -117,6 +117,8 @@ Three observability signals implemented:
    - JSON log line per request to stdout
    - Compatible with Elasticsearch, Loki, Splunk
 
+   **Dashboard:** `/dashboard.html` shows live request count, errors, average latency, and uptime from `/metrics`.
+
 3. **Distributed Tracing:**
    - `X-Trace-ID` header on every response
    - Correlates logs with individual requests
@@ -132,7 +134,7 @@ Three observability signals implemented:
 | Requirement | Status |
 |---|---|
 | GitHub workflow + branches | ✅ |
-| REST API (75 lines) | ✅ |
+| REST API (86 lines) | ✅ |
 | Jenkins CI/CD (10 stages) | ✅ |
 | 16 Unit Tests (0 failures) | ✅ |
 | Docker Compose (verified) | ✅ |
@@ -147,7 +149,7 @@ Three observability signals implemented:
 - NVD API key for OWASP DC full run
 
 **Open question for instructor:**  
-Does the < 150 lines requirement apply to the new REST API component (75 lines ✅) or the full application backend?
+Does the < 150 lines requirement apply to the new REST API component (86 lines ✅) or the full application backend?
 
 **Demo available:** Docker Compose stack running locally — can show live metrics, health endpoint, and Kubernetes pods.
 

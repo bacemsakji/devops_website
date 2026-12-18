@@ -49,7 +49,7 @@ The repository is an e-commerce web application (`mycart`) developed in Java (Se
 2. **Phase 2: Application Configuration & Tests** (Completed — `feature/app-config-tests`, commits `aca5db9`, `5171741`)
    - Dynamic database resolution implemented in `FactoryProvider.java` (`DB_URL`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`).
    - `.env.example` created with safe placeholders; `.gitignore` updated to exclude `.env` and `*.log`.
-   - Self-contained REST API component `CatalogApiServlet.java` implemented (75 lines, <150 lines) providing `/api/health` and `/api/products` endpoints.
+   - Self-contained REST API component `CatalogApiServlet.java` implemented (86 lines, <150 lines) providing `/api/health` and `/api/products` endpoints.
    - Comprehensive JUnit 4 suite (16 tests) implemented across `ProductTest`, `HelperTest`, `UserTest`, `CatalogApiServletTest`, and `FactoryProviderTest`.
    - Verified clean execution: `mvn clean test` runs 16 tests with 0 failures, 0 errors, 0 skipped.
 3. **Phase 3: Docker & Docker Compose** (Completed — `feature/docker-compose`, commit `1ef552a`)
@@ -79,5 +79,10 @@ The repository is an e-commerce web application (`mycart`) developed in Java (Se
    - Created `docs/final-report.md` (1–2 page executive report) and `docs/presentation-outline.md` (~10 min presentation outline).
    - Updated `security-report.md` with DAST results.
 
+9. **Phase 9: Final Fixes** (Completed — `feature/finalization`)
+   - Added live observability dashboard at `/dashboard.html` (reads `/metrics` every 5 seconds) and linked it in the navbar.
+   - Fixed documentation: servlet line count (86) and path (`servlets/`), status tables.
+   - Created Pull Requests for each feature branch, merged them into `master`, and closed the related GitHub Issues.
+
 ---
-*Last updated: Phase 8 Completed.*
+*Last updated: Phase 9 Completed.*

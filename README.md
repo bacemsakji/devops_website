@@ -387,6 +387,12 @@ mycart_requests_total{path="/metrics"} 3.0
 mycart_uptime_seconds 145.3
 ```
 
+### Dashboard
+
+Open `http://localhost:8080/dashboard.html` (also linked in the navbar as **Dashboard**).  
+The page reads `/metrics` every 5 seconds and shows total requests, 5xx errors, average response time, uptime, and a per-path table.  
+It has no external dependencies and works in Docker Compose and Kubernetes.
+
 ### Structured Logging
 
 Every request produces a JSON log line to stdout:
@@ -479,7 +485,7 @@ The `CatalogApiServlet` is registered at `/api/*`:
 | `/api/products` | GET | List all products from DB | `[{"id":1,"name":"...","price":...}]` |
 
 > This satisfies the assignment's < 150 lines standalone API requirement.  
-> The servlet itself is 75 lines of code (`src/main/java/com/learn/mycart/api/CatalogApiServlet.java`).
+> The servlet itself is 86 lines of code (`src/main/java/com/learn/mycart/servlets/CatalogApiServlet.java`).
 
 ---
 
