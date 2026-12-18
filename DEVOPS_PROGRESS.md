@@ -46,8 +46,14 @@ The repository is an e-commerce web application (`mycart`) developed in Java (Se
 ## 3. Phase-by-Phase Roadmap
 
 1. **Phase 1: Discovery & Gap Analysis** (Completed)
-2. **Phase 2: Application Configuration & Tests** (Next)
-3. **Phase 3: Docker & Docker Compose**
+2. **Phase 2: Application Configuration & Tests** (Completed)
+   - Dynamic database resolution implemented in `FactoryProvider.java` (`DB_URL`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`).
+   - `.env.example` created with safe placeholders.
+   - Self-contained REST API component `CatalogApiServlet.java` implemented (<150 lines: 75 lines) providing `/api/health` and `/api/products` endpoints.
+   - Comprehensive JUnit 4 suite (16 tests) implemented across `ProductTest`, `HelperTest`, `UserTest`, `CatalogApiServletTest`, and `FactoryProviderTest`.
+   - Verified clean execution: `mvn clean test` runs 16 tests with 0 failures; `mvn package` packages `target/mycart.war`.
+   - Committed on branch `feature/app-config-tests` (`aca5db9`).
+3. **Phase 3: Docker & Docker Compose** (Next)
 4. **Phase 4: DevSecOps Scans (SAST, SCA, DAST)**
 5. **Phase 5: Observability & Metrics**
 6. **Phase 6: Jenkins CI/CD Pipeline**
@@ -55,4 +61,4 @@ The repository is an e-commerce web application (`mycart`) developed in Java (Se
 8. **Phase 8: Documentation, Deliverables & Final Review**
 
 ---
-*Last updated: Phase 1 Discovery Completed.*
+*Last updated: Phase 2 Completed.*
